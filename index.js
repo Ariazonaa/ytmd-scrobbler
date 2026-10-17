@@ -107,8 +107,21 @@ async function started(song) {
     { title: song.title, artist: song.artist, album: song.album ?? "", videoId, duration: state?.durationSeconds ?? null },
     Math.floor(Date.now() / 1000),
   );
-  if (settings.nowPlaying !== false && settings.service) {
-    send(listening.track, "playing_now").catch(() => {});
+  const ready = settings.service === "listenbrainz" || (settings.service === "lastfm" && settings.lastfmSession);
+  if (settings.nowPlaying !== false && ready) {
+    // A wrong token shows here at once, not only when the first listen counts.
+    send(listening.track, "playing_now").then(
+      () => {
+        if (status) {
+          status = "";
+          render();
+        }
+      },
+      (error) => {
+        status = String(error.message ?? error);
+        render();
+      },
+    );
   }
 }
 

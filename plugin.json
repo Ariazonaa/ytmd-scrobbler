@@ -1,0 +1,46 @@
+{
+  "name": "scrobbler",
+  "version": "0.1.0",
+  "description": "Sends what you listen to to ListenBrainz or Last.fm: a track counts once half of it played, or four minutes.",
+  "category": "tools",
+  "permissions": ["music.read", "ui.inject", "network"],
+  "hosts": ["api.listenbrainz.org", "ws.audioscrobbler.com", "www.last.fm"],
+  "settings": {
+    "service": {
+      "type": "select",
+      "label": "Service",
+      "default": "",
+      "options": [
+        { "value": "", "label": "None yet" },
+        { "value": "listenbrainz", "label": "ListenBrainz" },
+        { "value": "lastfm", "label": "Last.fm" }
+      ]
+    },
+    "listenbrainzToken": {
+      "type": "string",
+      "label": "ListenBrainz token",
+      "description": "From listenbrainz.org, Settings, \"User token\".",
+      "default": ""
+    },
+    "lastfmApiKey": {
+      "type": "string",
+      "label": "Last.fm API key",
+      "description": "From last.fm/api/account/create; then sign in with the Scrobbler button in YouTube Music.",
+      "default": ""
+    },
+    "lastfmSecret": {
+      "type": "string",
+      "label": "Last.fm shared secret",
+      "default": ""
+    },
+    "nowPlaying": {
+      "type": "boolean",
+      "label": "Show what plays now",
+      "description": "Also tells the service the track as it starts.",
+      "default": true
+    },
+    "lastfmSession": { "type": "string", "label": "Last.fm session", "default": "", "hidden": true },
+    "lastfmUser": { "type": "string", "label": "Last.fm user", "default": "", "hidden": true },
+    "pending": { "type": "text", "label": "Not sent yet", "default": "[]", "hidden": true }
+  }
+}

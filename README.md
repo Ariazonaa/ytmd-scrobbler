@@ -40,4 +40,6 @@ ListenBrainz, the link to the track on YouTube Music.
 `node --test test/` runs the tests. `scrobble.js` holds what is sent when;
 `index.js` talks to the app through `ytmd`.
 
+Pull requests are welcome. If you use AI, please read [AI_POLICY.md](AI_POLICY.md) first.
+
 MIT license.
